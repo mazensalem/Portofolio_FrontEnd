@@ -12,4 +12,16 @@ export class ServicesService {
   getAllServices(){
     return this._http.get<IService[]>(this.url);
   }
+
+  deleteService(id:string){
+    return this._http.delete<IService>(this.url + `/delete/${id}`);
+  }
+
+  createService(service:FormData){
+    return this._http.post<IService>(this.url + `/add`, service);
+  }
+
+  updateService(id:string, service:FormData){
+    return this._http.put<IService>(this.url + `/edit/${id}`, service);
+  }
 }

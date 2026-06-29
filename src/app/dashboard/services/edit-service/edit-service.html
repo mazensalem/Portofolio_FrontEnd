@@ -1,0 +1,10 @@
+{{msg}}
+<form [formGroup]="serviceUpadateForm">
+    title: <input type="text" formControlName="title" />
+    <br />
+    desc: <input type="text" formControlName="desc">
+    <br />
+    imgUrl: <input type="file" (change)="setImg($event)">
+    <br />
+    <button (click)="Send()">Create</button>
+</form>

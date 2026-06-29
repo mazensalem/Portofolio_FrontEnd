@@ -1,1 +1,16 @@
-<p>skills works!</p>
+{{msg}}
+<form [formGroup]="skillCreateForm" (ngSubmit)="Send()">
+    title: <input formControlName="title" />
+    rating: <input type="number" formControlName="rating">
+    <button>Create</button>
+</form>
+
+<hr />
+
+@for (skill of skills; track $index) {
+    <div>
+        {{skill.title}}
+        <a routerLink="edit" [state]="skill">Edit</a>
+        <button (click)="deleteSkill(skill._id)">delete</button>
+    </div>
+}

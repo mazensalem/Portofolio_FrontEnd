@@ -12,4 +12,21 @@ export class ContactService {
   Send(body: IContact){
     return this._http.post<IContact>(this.url + "/add", {...body, Date: (new Date()).toDateString()});
   }
+
+  getAllContacts(){
+    return this._http.get<IContact []>(this.url)
+  }
+
+  getUnreadContacts(){
+    return this._http.get<IContact []>(this.url + "/getUnseen")
+  }
+
+  setSeen(id:string){
+    return this._http.put<IContact>(this.url + `/see/${id}`, {})
+  }
+
+  deleteContact(id:string){
+    return this._http.delete<IContact>(this.url + `/delete/${id}`);
+  }
+
 }

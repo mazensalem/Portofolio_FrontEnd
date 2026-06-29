@@ -1,7 +1,8 @@
 export interface IExperience {
+    _id: string;
     position: string;
     company: string;
     startDate: string;
-    endDate: string | null;
+    endDate: string;
     desc: string;
 }

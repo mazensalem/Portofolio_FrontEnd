@@ -1,0 +1,5 @@
+<form [formGroup]="skillEditForm" (ngSubmit)="Send()">
+    title: <input formControlName="title" />
+    rating: <input type="number" formControlName="rating">
+    <button>Edit</button>
+</form>

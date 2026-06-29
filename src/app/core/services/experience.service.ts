@@ -13,4 +13,15 @@ export class ExperienceService {
     return this._http.get<IExperience []>(this.url);
   }
 
+  createExperience(exp:IExperience){
+    return this._http.post<IExperience>(this.url + '/add', exp);
+  }
+
+  deleteExperience(id:string){
+    return this._http.delete<IExperience>(this.url + `/delete/${id}`);
+  }
+
+  updateExperience(id:string, exp:IExperience){
+    return this._http.put<IExperience>(this.url + `/edit/${id}`, exp);
+  }
 }

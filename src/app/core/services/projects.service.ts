@@ -13,4 +13,16 @@ export class ProjectsService {
     return this._http.get<IProject[]>(this.url)
   }
 
+  createProject(project:IProject){
+    return this._http.post(this.url + '/add', project);
+  }
+
+  deleteProject(id:string){
+    return this._http.delete(this.url + `/delete/${id}`);
+  }
+
+  updateProject(id:string, project:IProject){
+    return this._http.put(this.url + `/edit/${id}`, project);
+  }
+
 }

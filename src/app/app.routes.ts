@@ -17,6 +17,12 @@ import { Projects as DProjects } from './dashboard/projects/projects';
 import { Services as DServices } from './dashboard/services/services';
 import { Skills as DSkills } from './dashboard/skills/skills';
 import { Notfound } from './notfound/notfound';
+import { Single } from './dashboard/contact/single/single';
+import { Edit } from './dashboard/education/edit/edit';
+import { EditExperience } from './dashboard/experience/edit-experience/edit-experience';
+import { EditProject } from './dashboard/projects/edit-project/edit-project';
+import { EditService } from './dashboard/services/edit-service/edit-service';
+import { EditSkills } from './dashboard/skills/edit-skills/edit-skills';
 
 
 
@@ -35,12 +41,23 @@ export const routes: Routes = [
     {path: 'admin', component: Dashboard, children: [
         {path: '', component: DHome},
         {path: 'contact', component: DContact},
+        {path: 'contact/single', component: Single},
+        
         {path: 'education', component: DEducation},
+        {path: 'education/edit', component: Edit},
+
         {path: 'experience', component: DExperience},
+        {path: 'experience/edit', component: EditExperience},
         {path: 'home', redirectTo: ''},
+
         {path: 'projects', component: DProjects},
+        {path: 'projects/edit', component: EditProject},
+
         {path: 'services', component: DServices},
+        {path: 'services/edit', component: EditService},
+
         {path: 'skills', component: DSkills},
+        {path: 'skills/edit', component: EditSkills}
     ]},
     {path: '**', component: Notfound}
 ];

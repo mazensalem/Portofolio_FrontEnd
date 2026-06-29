@@ -12,4 +12,17 @@ export class EducationService {
   getAllEducation(){
     return this._http.get<IEducation[]>(this.url);
   }
+
+  deleteEducation(id:string){
+    return this._http.delete<IEducation>(this.url + `/delete/${id}`);
+  }
+
+  addEducation(Edu:IEducation){
+    return this._http.post<IEducation>(this.url + '/add', Edu);
+  }
+
+  updateService(id:string, edu:IEducation){
+    return this._http.put<IEducation>(this.url + `/edit/${id}`, edu)
+  }
+
 }

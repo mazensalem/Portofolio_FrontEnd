@@ -1,1 +1,55 @@
-<p>education works!</p>
+{{msg}}
+
+<form [formGroup]="createEduForm" (ngSubmit)="createEdu()">
+    Degree: <input formControlName="degree" />
+    @if (createEduForm.get('degree')?.invalid && createEduForm.get('degree')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    institute: <input formControlName="institute" />
+    @if (createEduForm.get('institute')?.invalid && createEduForm.get('institute')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    startDate: <input type="date" formControlName="startDate" />
+    @if (createEduForm.get('startDate')?.invalid && createEduForm.get('startDate')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    endDate: <input type="date" formControlName="endDate" />
+    @if (createEduForm.get('endDate')?.invalid && createEduForm.get('endDate')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    gpa: <input type="number" formControlName="gpa" />
+    @if (createEduForm.get('gpa')?.invalid && createEduForm.get('gpa')?.touched){
+        @if (createEduForm.get('gpa')?.errors?.['required']){
+            <p class="msg">
+                this field required
+            </p>
+        }
+        @else {
+            <p class="msg">
+                this field must fall between 0, 4
+            </p>
+        }
+    }
+    <br />
+    <button [disabled]="createEduForm.invalid">Create</button>
+</form>
+
+@for (education of EducationList; track $index) {
+    <div>
+        {{education.degree}}
+        <button (click)="deleteEdu(education._id)">delete</button>
+        <a routerLink="edit" [state]="education">Edit</a>
+    </div>
+}

@@ -3,4 +3,5 @@ export interface IContact{
     email: string;
     msg: string;
     Date: string;
+    _id: string;
 }

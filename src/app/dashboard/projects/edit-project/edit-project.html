@@ -1,0 +1,12 @@
+{{msg}}
+<form [formGroup]="projectEditForm" (ngSubmit)="Send()">
+    title: <input type="text" formControlName="title">
+    <br />
+    GitHub: <input type="text" formControlName="GitHub">
+    <br />
+    desc: <input type="text" formControlName="desc">
+    <br />
+    Date: <input type="date" formControlName="Date">
+    <br />
+    <button [disabled]="projectEditForm.invalid">Save</button>
+</form>

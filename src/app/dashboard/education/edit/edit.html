@@ -1,0 +1,47 @@
+{{msg}}
+
+<form [formGroup]="editEduForm" (ngSubmit)="updateEdu()">
+    Degree: <input formControlName="degree" />
+    @if (editEduForm.get('degree')?.invalid && editEduForm.get('degree')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    institute: <input formControlName="institute" />
+    @if (editEduForm.get('institute')?.invalid && editEduForm.get('institute')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    startDate: <input type="date" formControlName="startDate" />
+    @if (editEduForm.get('startDate')?.invalid && editEduForm.get('startDate')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    endDate: <input type="date" formControlName="endDate" />
+    @if (editEduForm.get('endDate')?.invalid && editEduForm.get('endDate')?.touched){
+        <p class="msg">
+            this field required
+        </p>
+    }
+    <br />
+    gpa: <input type="number" formControlName="gpa" />
+    @if (editEduForm.get('gpa')?.invalid && editEduForm.get('gpa')?.touched){
+        @if (editEduForm.get('gpa')?.errors?.['required']){
+            <p class="msg">
+                this field required
+            </p>
+        }
+        @else {
+            <p class="msg">
+                this field must fall between 0, 4
+            </p>
+        }
+    }
+    <br />
+    <button [disabled]="editEduForm.invalid">Create</button>
+</form>

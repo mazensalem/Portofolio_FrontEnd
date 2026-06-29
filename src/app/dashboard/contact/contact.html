@@ -1,1 +1,12 @@
-<p>contact works!</p>
+{{msg}}
+<button (click)="filter()">
+    @if (filterSeen){See All}
+    @else {See unread}
+</button>
+
+@for (contact of contacts; track $index) {
+    <div>
+        <a routerLink="single" [state]="contact"> {{contact.name}} </a>
+        <button (click)="delete(contact._id)">delete</button>
+    </div>
+}

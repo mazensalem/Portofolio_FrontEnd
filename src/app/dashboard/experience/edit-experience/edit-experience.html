@@ -1,0 +1,13 @@
+<form [formGroup]="editExpForm" (ngSubmit)="Send()">
+    position: <input formControlName="position" />
+    <br />
+    company: <input formControlName="company" />
+    <br />
+    startDate <input type="date" formControlName="startDate" />
+    <br />
+    endDate <input type="date" formControlName="endDate" />
+    <br />
+    desc <textarea formControlName="desc" ></textarea>
+    <br />
+    <button>Send</button>
+</form>

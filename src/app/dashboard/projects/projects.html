@@ -1,1 +1,21 @@
-<p>projects works!</p>
+{{msg}}
+<form [formGroup]="projectCreationForm" (ngSubmit)="Send()">
+    title: <input type="text" formControlName="title">
+    <br />
+    GitHub: <input type="text" formControlName="GitHub">
+    <br />
+    desc: <input type="text" formControlName="desc">
+    <br />
+    Date: <input type="date" formControlName="Date">
+    <br />
+    <button [disabled]="projectCreationForm.invalid">Create</button>
+</form>
+
+<hr />
+@for (project of projectsList; track $index) {
+    <div>
+        {{project.title}}
+        <a routerLink="edit" [state]="project">edit</a>
+        <button (click)="deleteProject(project._id)">delete</button>
+    </div>
+}
