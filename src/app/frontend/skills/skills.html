@@ -1,1 +1,16 @@
-<p>skills works!</p>
+<section id="Skills" class="section container">
+    <div class="section-heading">
+        <h2 class="section-title">My Skills</h2>
+    </div>
+    @for (skill of skills; track skill){
+        <div class="cards-grid skills-grid">
+            <article class="card skill-card">
+                <div class="skill-card-header">
+                    <h3>{{skill.title}}</h3>
+                    <span class="skill-level">{{skill.rating}}</span>
+                </div>
+            </article>
+        </div>
+    }
+
+</section>
