@@ -1,0 +1,12 @@
+<section id="Education" class="section container">
+    <h2 class="section-title">Education</h2>
+    <div class="cards-grid single">
+        @for (edu of educations; track $index) {
+            <article class="card">
+                <h3>{{edu.degree}}</h3>
+                <div class="muted">{{edu.institute}} · {{edu.startDate}} - {{edu.endDate }}</div>
+                <p>Grade: {{edu.gpa}}</p>
+            </article>
+        }
+    </div>
+</section>

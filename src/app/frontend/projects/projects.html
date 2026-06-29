@@ -1,0 +1,15 @@
+<section id="Projects" class="section container">
+    <h2 class="section-title">Projects</h2>
+    <div class="cards-grid">
+
+        @for (project of projects; track $index) {
+            <article class="card">
+                <h3>{{project.title}}</h3>
+                <div class="muted">{{project.Date}}</div>
+                <p>{{project.desc}} <a [href]="project.GitHub" class="link">Github</a></p>
+            </article>
+        }
+
+
+    </div>
+</section>

@@ -1,0 +1,23 @@
+/* Match global dark theme and use shared card styles */
+.notfound-page{
+	min-height: calc(100vh - 76px);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding: 48px 12px;
+}
+.container{width:100%;max-width:var(--container);margin:0 auto}
+.card{padding:36px;border-radius:var(--radius);text-align:center}
+.illustration{font-size:42px;margin-bottom:6px}
+.code{font-size:72px;margin:0;color:var(--accent)}
+.title{font-size:20px;margin:8px 0 0}
+.message{color:var(--muted);margin:12px 0 18px}
+.actions{display:flex;gap:12px;justify-content:center}
+
+@media (max-width:520px){
+	.code{font-size:48px}
+	.card{padding:20px}
+	.illustration{font-size:36px}
+	.actions{flex-direction:column}
+	.actions .btn, .actions .btn-ghost{width:100%}
+}

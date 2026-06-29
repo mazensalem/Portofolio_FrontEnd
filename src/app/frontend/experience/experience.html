@@ -1,0 +1,16 @@
+<section id="Experience" class="section container">
+    <h2 class="section-title">Experience</h2>
+    <div class="cards-grid">
+
+        @for (experience of experiences; track $index) {
+            <article class="card">
+                <h3>{{experience.position}}</h3>
+                <div class="muted">{{experience.company}} · {{experience.startDate}}-{{experience.endDate}}</div>
+                <div>
+                    {{experience.desc}}
+                </div>
+            </article>
+        }
+        
+    </div>
+</section>

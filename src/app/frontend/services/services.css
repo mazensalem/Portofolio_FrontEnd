@@ -1,0 +1,14 @@
+.services-section{padding:56px 0 72px}
+.section-heading{max-width:700px;margin-bottom:28px}
+.section-heading .badge{display:inline-block;margin-bottom:10px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.service-card{overflow:hidden;padding:0;border:1px solid rgba(255,255,255,0.06)}
+.service-image{display:block;width:100%;height:180px;object-fit:cover}
+.service-content{padding:18px}
+.service-content h3{margin:0 0 8px;font-size:1.05rem}
+.service-content p{margin:0;color:var(--muted);line-height:1.6}
+
+@media (max-width:640px){
+  .services-section{padding:42px 0 56px}
+  .service-image{height:160px}
+}

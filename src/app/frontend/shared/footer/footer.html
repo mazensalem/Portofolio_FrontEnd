@@ -1,0 +1,24 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>About</h3>
+            <p>{{ about.summary }}</p>
+        </div>
+        <div>
+            <h3>Contacts</h3>
+            <p>Email: <a href="mailto:{{about.email}}">{{about.email}}</a><br>Phone: {{about.phone}}<br>Address: {{about.address}}</p>
+        </div>
+        <div>
+            <h3>Social</h3>
+            <p>
+                @for (social of about.socials.slice(0, -1); track $index) {
+                    <a [href]="social.link">{{social.name}}</a> ·
+                }
+                @if (about.socials.length)
+                {
+                    <a [href]="about.socials[about.socials.length - 1].link">{{about.socials[about.socials.length - 1].name}}</a>
+                }
+            </p>
+        </div>
+    </div>
+</footer>
