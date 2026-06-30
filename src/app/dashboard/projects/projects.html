@@ -1,12 +1,24 @@
 {{msg}}
 <form [formGroup]="projectCreationForm" (ngSubmit)="Send()">
     title: <input type="text" formControlName="title">
+    @if (projectCreationForm.get('title')?.invalid && projectCreationForm.get('title')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     GitHub: <input type="text" formControlName="GitHub">
+    @if (projectCreationForm.get('GitHub')?.invalid && projectCreationForm.get('GitHub')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     desc: <input type="text" formControlName="desc">
+    @if (projectCreationForm.get('desc')?.invalid && projectCreationForm.get('desc')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     Date: <input type="date" formControlName="Date">
+    @if (projectCreationForm.get('Date')?.invalid && projectCreationForm.get('Date')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     <button [disabled]="projectCreationForm.invalid">Create</button>
 </form>

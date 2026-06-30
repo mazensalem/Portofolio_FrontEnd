@@ -46,6 +46,8 @@
     <button [disabled]="createEduForm.invalid">Create</button>
 </form>
 
+<hr />
+
 @for (education of EducationList; track $index) {
     <div>
         {{education.degree}}

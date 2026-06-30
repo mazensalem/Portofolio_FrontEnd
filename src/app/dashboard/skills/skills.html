@@ -1,7 +1,17 @@
 {{msg}}
 <form [formGroup]="skillCreateForm" (ngSubmit)="Send()">
     title: <input formControlName="title" />
+    @if (skillCreateForm.get('title')?.invalid && skillCreateForm.get('title')?.touched){
+        <p class="msg">
+            This field is required
+        </p>
+    }
     rating: <input type="number" formControlName="rating">
+    @if (skillCreateForm.get('rating')?.invalid && skillCreateForm.get('title')?.touched){
+        <p class="msg">
+            This field is required
+        </p>
+    }
     <button>Create</button>
 </form>
 

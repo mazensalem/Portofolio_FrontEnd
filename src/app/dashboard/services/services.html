@@ -1,8 +1,18 @@
 {{msg}}
 <form [formGroup]="serviceCreateForm">
     title: <input type="text" formControlName="title" />
+    @if (serviceCreateForm.get('title')?.invalid && serviceCreateForm.get('title')?.touched){
+        <p class="msg">
+            This field is required
+        </p>
+    }
     <br />
     desc: <input type="text" formControlName="desc">
+    @if (serviceCreateForm.get('desc')?.invalid && serviceCreateForm.get('desc')?.touched){
+        <p class="msg">
+            This field is required
+        </p>
+    }
     <br />
     imgUrl: <input type="file" (change)="setImg($event)">
     <br />

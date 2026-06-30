@@ -5,7 +5,7 @@ import { Footer } from "./shared/footer/footer";
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterOutlet, Header, Footer],
+  imports: [RouterOutlet, Header],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

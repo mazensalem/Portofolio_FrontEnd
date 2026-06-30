@@ -1,14 +1,29 @@
 {{msg}}
 <form [formGroup]="CreateExpForm" (ngSubmit)="Send()">
     position: <input formControlName="position" />
+    @if (CreateExpForm.get('position')?.invalid && CreateExpForm.get('position')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     company: <input formControlName="company" />
+    @if (CreateExpForm.get('company')?.invalid && CreateExpForm.get('company')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     startDate <input type="date" formControlName="startDate" />
+    @if (CreateExpForm.get('startDate')?.invalid && CreateExpForm.get('startDate')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     endDate <input type="date" formControlName="endDate" />
+    @if (CreateExpForm.get('endDate')?.invalid && CreateExpForm.get('endDate')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     desc <textarea formControlName="desc" ></textarea>
+    @if (CreateExpForm.get('desc')?.invalid && CreateExpForm.get('desc')?.touched){
+        <p class="msg">This field is required</p>
+    }
     <br />
     <button>Send</button>
 </form>

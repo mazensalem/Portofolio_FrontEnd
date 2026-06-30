@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ServicesService } from '../../core/services/services.service';
 import { IService } from '../../core/models/service';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 
 @Component({
@@ -16,8 +16,8 @@ export class Services implements OnInit {
   msg = '';
   serviceCreateForm:FormGroup = new FormGroup(
     {
-      title: new FormControl(''),
-      desc: new FormControl(''),
+      title: new FormControl('', Validators.required),
+      desc: new FormControl('', Validators.required),
       img: new FormControl()
     }
   )

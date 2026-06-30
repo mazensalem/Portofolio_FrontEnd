@@ -1,0 +1,13 @@
+﻿:host {
+  display: block;
+  width: 100%;
+  background: rgba(7,18,41,0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 18px 24px;
+  color: var(--muted);
+}
+:host p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
